@@ -63,3 +63,8 @@ What this action passes on to the next action. See xref:workflow/action-results.
 NOTE: The addresses must be separated by exactly one space: two spaces, or a comma, make the check fail.
 
 NOTE: *SMTP check* connects to port 25 of the mail servers of the domain (its MX records, or its A record when it has no MX record), or of *Default SMTP server* when it is set, and asks whether it accepts *Email sender* and the address.
+
+== Samples
+
+The samples project has `actions/mail-validator.hwf`, which checks the format of the addresses `dev@hop.apache.org` and `users@hop.apache.org`, without the SMTP check, and writes to the log that they are valid.
+Change one of them to an address that is not valid, and the action is false and the workflow takes the failure hop.
